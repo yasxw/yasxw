@@ -5,17 +5,18 @@ A lightweight personal portfolio for the SITE 1101 course at ADA University. It 
 ## Pages and files
 
 - `index.html` — Home, mathematics profile, personal motto, and project shortcuts.
-- `about.html` — Academic profile with expandable honors diplomas and test scores, language proficiencies, technical and collaborative skills, an interactive chakra trial, and expandable personal interests.
+- `about.html` — Academic profile with expandable honors diplomas and test scores, language proficiencies, technical and collaborative skills, persistent shinobi rank progression, unlockable fact scrolls, and personal interests.
 - `projects.html` — Three SITE 1101 project write-ups with photos and YouTube demos.
 - `css/style.css` — Shared responsive editorial layout, shinobi image accents, and Crimson & Gold Editorial / Dark Shinobi themes.
-- `js/main.js` — Shared theme switcher and chakra trial interactions.
-- `images/` — Profile and project photos, plus kunai, cloud, shuriken, and love-symbol decorations.
+- `js/main.js` — Shared theme switcher and cross-page Jutsu Mode game, rank progression, score persistence, and fact unlocks.
+- `images/` — Profile and project photos, plus kunai, cursor-size kunai, cloud, shuriken, and love-symbol decorations.
 
 ## Features
 
 - Shared Home, About, and Projects navigation with GitHub and pottery Instagram icon links in every footer.
 - A `#F7EED3` / `#EFE0A8` parchment-gold and `#3D0C11` / `#7A1622` crimson editorial theme paired with an obsidian `#0D0D0F` Dark Shinobi theme; the selected theme is remembered in the browser.
-- An interactive About page: four chakra-nature cards and a two-question quiz increase trial progress, rank, and unlock a future mission at 100%.
+- The About page displays saved rank progress and unlockable personal fact scrolls for Genin, Chunin, Jonin, and Hokage milestones.
+- Jutsu Mode is available on every page. Catch shuriken and clouds to earn points, unlock Academy ranks and fact scrolls, and persist rank progress across pages and browser tabs.
 - Click-to-expand academic credentials include 9th- and 11th-grade honors diplomas, IELTS Academic and SAT results, language proficiencies, and technical skills.
 - Project videos open on YouTube in a new tab.
 - Supplied kunai, cloud, shuriken, and love-symbol image assets add subtle shinobi accents to the editorial design.

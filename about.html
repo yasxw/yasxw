@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7eed3">
-  <meta name="description" content="Explore Yasmin Gurbanova's interactive shinobi resume: mathematics, robotics, creative hobbies, and a chakra-rank trial.">
+  <meta name="description" content="Explore Yasmin Gurbanova's academic profile and play Jutsu Mode to unlock personal facts and shinobi ranks.">
   <title>Shinobi Dossier | Yasmin Gurbanova</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
@@ -25,6 +25,10 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.6A8.5 8.5 0 0 1 8.4 3.8 8.5 8.5 0 1 0 20.2 15.6Z"/></svg>
         <span data-theme-label>Dark Mode</span>
       </button>
+      <button class="jutsu-toggle" type="button" data-jutsu-toggle aria-pressed="false" aria-label="Activate Jutsu Mode">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c4.8 0 8.8 3.8 8.8 8.5s-4 8.5-8.8 8.5S3.2 16.4 3.2 11.7 7.2 3.2 12 3.2Z"/><path d="M13.5 6.4c2.4 0 4.3 1.8 4.3 4s-1.9 4-4.3 4-4.3-1.8-4.3-4 1.9-4 4.3-4Z"/><path d="M10.5 17.6c-2.4 0-4.3-1.8-4.3-4s1.9-4 4.3-4"/></svg>
+        <span>Jutsu Mode</span>
+      </button>
     </nav>
   </header>
 
@@ -40,59 +44,39 @@
       <p class="page-lede">An overview of my academic background, practical experience, and creative interests.</p>
     </section>
 
-    <section class="rank-trial scroll-panel" aria-labelledby="trial-title" data-chakra-trial>
+    <section class="rank-trial scroll-panel" id="rank-progression" aria-labelledby="trial-title" data-rank-progression>
       <div class="trial-heading">
-        <div><p class="eyebrow">INTERACTIVE RESUME · FIELD TRIAL</p><h2 id="trial-title">Shinobi rank <span class="accent-text">&amp; chakra trial</span></h2></div>
-        <div class="rank-readout"><span class="rank-kicker">CURRENT RANK</span><strong data-trial-rank>Academy Student</strong></div>
+        <div><p class="eyebrow">INTERACTIVE DOSSIER · JUTSU MODE</p><h2 id="trial-title">Shinobi rank progression <span class="accent-text">&amp; secret dossier</span></h2></div>
+        <div class="rank-readout"><span class="rank-kicker">CURRENT RANK</span><strong data-rank-name>Academy Student</strong><span class="rank-score"><span data-rank-score>0</span> pts</span></div>
       </div>
       <div class="rank-track-wrap">
-        <div class="chakra-meter" role="progressbar" aria-label="Chakra trial progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-chakra-progress><span data-chakra-fill></span></div>
-        <div class="rank-markers" aria-hidden="true"><span>Academy Student</span><span>Chunin</span><span>Jonin</span><span>Kage</span></div>
-        <p class="trial-status" data-trial-status aria-live="polite">Select a chakra nature or complete the two-question quiz to advance the trial.</p>
+        <div class="chakra-meter" role="progressbar" aria-label="Progress to Hokage rank" aria-valuemin="0" aria-valuemax="150" aria-valuenow="0" data-rank-progress><span data-rank-fill></span></div>
+        <div class="rank-markers" aria-hidden="true"><span>Academy Student</span><span>Genin · 30</span><span>Chunin · 60</span><span>Jonin · 100</span><span>Hokage · 150</span></div>
+        <p class="trial-status" data-rank-status aria-live="polite">Catch shuriken and clouds in Jutsu Mode to earn points and unlock the scrolls below.</p>
       </div>
-
-      <section class="nature-section" aria-labelledby="nature-title">
-        <div class="trial-subhead"><div><p class="eyebrow">01 · CHAKRA NATURES</p><h3 id="nature-title">Select a seal to explore an area.</h3></div><span class="trial-instruction">Each nature adds 25% chakra.</span></div>
-        <div class="nature-grid" role="group" aria-label="Select a chakra nature">
-          <button class="nature-seal" type="button" data-nature="math" aria-controls="nature-math-card" aria-pressed="false"><span class="nature-number">01</span><span class="nature-name">Mathematics <small>&amp; Logic</small></span><i class="nature-shuriken" aria-hidden="true"></i></button>
-          <button class="nature-seal" type="button" data-nature="tech" aria-controls="nature-tech-card" aria-pressed="false"><span class="nature-number">02</span><span class="nature-name">Robotics <small>&amp; 3D Tech</small></span><i class="nature-shuriken" aria-hidden="true"></i></button>
-          <button class="nature-seal" type="button" data-nature="clay" aria-controls="nature-clay-card" aria-pressed="false"><span class="nature-number">03</span><span class="nature-name">Ceramics <small>&amp; Clay Art</small></span><i class="nature-shuriken" aria-hidden="true"></i></button>
-          <button class="nature-seal" type="button" data-nature="movement" aria-controls="nature-movement-card" aria-pressed="false"><span class="nature-number">04</span><span class="nature-name">Martial Arts <small>&amp; Speedcubing</small></span><i class="nature-shuriken" aria-hidden="true"></i></button>
-        </div>
-        <div class="nature-details" aria-live="polite">
-          <article class="nature-card" id="nature-math-card" data-nature-card="math" hidden><p class="eyebrow">MATHEMATICS &amp; LOGIC</p><h4>Reasoning through complex problems.</h4><p>I study mathematics at ADA University’s School of IT and Engineering. My SAT and IELTS results reflect my academic preparation, while SITE 1101 has allowed me to apply logical reasoning to circuits and code.</p></article>
-          <article class="nature-card" id="nature-tech-card" data-nature-card="tech" hidden><p class="eyebrow">ROBOTICS &amp; 3D TECH</p><h4>Robotics and digital design.</h4><p>I program LEGO Mindstorms EV3 robots in JavaScript, adjusting sensors, motors, and steering to follow a track. I also completed 3D modeling and animation coursework at IT Step Academy and have experience with video editing.</p></article>
-          <article class="nature-card" id="nature-clay-card" data-nature-card="clay" hidden><p class="eyebrow">CERAMICS &amp; CLAY ART</p><h4>A practice in patience and precision.</h4><p>I make handmade pottery and ceramics, paying close attention to the material and to each change in form.</p><a class="instagram-cta" href="https://www.instagram.com/yasyadoesclay" target="_blank" rel="noopener noreferrer" title="Handmade Clay &amp; Pottery (@yasyadoesclay)">See my pottery · @yasyadoesclay <svg class="arrow-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></a></article>
-          <article class="nature-card" id="nature-movement-card" data-nature-card="movement" hidden><p class="eyebrow">MARTIAL ARTS &amp; SPEEDCUBING</p><h4>Discipline, timing, and persistence.</h4><p>I won a judo tournament as a child, and the sport taught me balance and persistence. I have solved Rubik’s cubes since I was about seven or eight and also enjoy Megaminx, kickboxing, volleyball, and breakdance.</p></article>
-        </div>
-      </section>
-
-      <section class="logic-quiz" aria-labelledby="quiz-title">
-        <div class="trial-subhead"><div><p class="eyebrow">02 · MINI LOGIC &amp; TRIVIA SEAL</p><h3 id="quiz-title">A two-question knowledge check.</h3></div><span class="trial-instruction">Complete both for +25%.</span></div>
-        <div class="quiz-question" data-quiz-question="0">
-          <p><strong>01</strong> Which project did I build on a breadboard?</p>
-          <div class="quiz-answers">
-            <button type="button" data-quiz-answer="wrong">A pottery wheel controller</button>
-            <button type="button" data-quiz-answer="correct">NOT, OR, AND, and XOR gates</button>
-          </div>
-          <span class="quiz-feedback" aria-live="polite"></span>
-        </div>
-        <div class="quiz-question" data-quiz-question="1">
-          <p><strong>02</strong> What do I study at ADA University?</p>
-          <div class="quiz-answers">
-            <button type="button" data-quiz-answer="correct">Mathematics</button>
-            <button type="button" data-quiz-answer="wrong">Architecture</button>
-          </div>
-          <span class="quiz-feedback" aria-live="polite"></span>
-        </div>
-      </section>
-
-      <div class="secret-unlock" data-secret-stage hidden>
-        <img class="trial-love-seal" src="images/lovesymbol.png" alt="" aria-hidden="true">
-        <article class="future-scroll" data-future-scroll>
-          <p class="eyebrow">03 · FUTURE MISSION SCROLL</p>
-          <h3>The next horizon.</h3>
-          <p>My goal is to complete my BSc at ADA University and pursue a Master’s degree in Europe, with France or the Netherlands as my preferred destinations.</p>
+      <div class="fact-heading"><div><p class="eyebrow">SECRET DOSSIER · FACT SCROLLS</p><h3>Four milestones. Four personal facts.</h3></div>
+        <button class="button button-primary jutsu-activate" type="button" data-jutsu-toggle>Activate Jutsu Mode to Level Up</button>
+      </div>
+      <div class="fact-scroll-grid">
+        <article class="fact-scroll is-locked" data-rank-scroll="genin" data-required-score="30">
+          <div class="fact-scroll-top"><span class="fact-rank">GENIN · 30 PTS</span><span class="fact-lock" aria-hidden="true"><svg class="fact-lock-icon" viewBox="0 0 20 20"><rect x="4" y="8" width="12" height="9" rx="1"/><path d="M6.5 8V5.8a3.5 3.5 0 0 1 7 0V8"/></svg><svg class="fact-open-icon" viewBox="0 0 20 20"><path d="m4 10 4 4 8-8"/></svg></span></div>
+          <p class="fact-hint">Reach Genin (30 pts) to unseal</p>
+          <p class="rank-fact">Speedcuber since age 7—and conquered the 12-sided Megaminx puzzle after picking it up at age 10!</p>
+        </article>
+        <article class="fact-scroll is-locked" data-rank-scroll="chunin" data-required-score="60">
+          <div class="fact-scroll-top"><span class="fact-rank">CHUNIN · 60 PTS</span><span class="fact-lock" aria-hidden="true"><svg class="fact-lock-icon" viewBox="0 0 20 20"><rect x="4" y="8" width="12" height="9" rx="1"/><path d="M6.5 8V5.8a3.5 3.5 0 0 1 7 0V8"/></svg><svg class="fact-open-icon" viewBox="0 0 20 20"><path d="m4 10 4 4 8-8"/></svg></span></div>
+          <p class="fact-hint">Reach Chunin (60 pts) to unseal</p>
+          <p class="rank-fact">Scored a perfect 800 in SAT Math (1480 total), earned IELTS 8.0, and graduated Grades 9 &amp; 11 with dual red honors diplomas (красный аттестат).</p>
+        </article>
+        <article class="fact-scroll is-locked" data-rank-scroll="jonin" data-required-score="100">
+          <div class="fact-scroll-top"><span class="fact-rank">JONIN · 100 PTS</span><span class="fact-lock" aria-hidden="true"><svg class="fact-lock-icon" viewBox="0 0 20 20"><rect x="4" y="8" width="12" height="9" rx="1"/><path d="M6.5 8V5.8a3.5 3.5 0 0 1 7 0V8"/></svg><svg class="fact-open-icon" viewBox="0 0 20 20"><path d="m4 10 4 4 8-8"/></svg></span></div>
+          <p class="fact-hint">Reach Jonin (100 pts) to unseal</p>
+          <p class="rank-fact">Multi-disciplinary creator &amp; athlete: practices judo, kickboxing, breakdancing at ADA University, plays piano, and crafts handmade pottery on <a href="https://www.instagram.com/yasyadoesclay" target="_blank" rel="noopener noreferrer">@yasyadoesclay</a>.</p>
+        </article>
+        <article class="fact-scroll is-locked" data-rank-scroll="hokage" data-required-score="150">
+          <div class="fact-scroll-top"><span class="fact-rank">HOKAGE · 150 PTS</span><span class="fact-lock" aria-hidden="true"><svg class="fact-lock-icon" viewBox="0 0 20 20"><rect x="4" y="8" width="12" height="9" rx="1"/><path d="M6.5 8V5.8a3.5 3.5 0 0 1 7 0V8"/></svg><svg class="fact-open-icon" viewBox="0 0 20 20"><path d="m4 10 4 4 8-8"/></svg></span></div>
+          <p class="fact-hint">Reach Hokage (150 pts) to unseal</p>
+          <p class="rank-fact">Future Goal: Pursuing a Master's degree in France or the Netherlands after completing the Mathematics program at ADA University!</p>
         </article>
       </div>
     </section>
@@ -107,9 +91,9 @@
         <dl class="profile-facts">
           <div><dt>University</dt><dd>ADA University</dd></div>
           <div><dt>School</dt><dd>IT &amp; Engineering</dd></div>
-          <div><dt>Current rank</dt><dd data-trial-rank>Academy Student</dd></div>
+          <div><dt>Current rank</dt><dd data-rank-name>Academy Student</dd></div>
         </dl>
-        <div class="rank-card"><span>FIELD STATUS</span><strong data-trial-rank>Academy Student</strong></div>
+        <div class="rank-card"><span>FIELD STATUS</span><strong data-rank-name>Academy Student</strong></div>
       </article>
 
       <div class="profile-details">
