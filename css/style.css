@@ -519,7 +519,11 @@ main { position: relative; z-index: 1; }
 .fact-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 0 13px; padding-top: 20px; border-top: 1px solid var(--line); }
 .fact-heading .eyebrow { margin-bottom: 4px; }
 .fact-heading h3 { margin: 0; font-size: 17px; letter-spacing: -.045em; text-transform: uppercase; }
+.rank-actions { display: flex; align-items: center; gap: 8px; }
 .jutsu-activate { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.rank-reset-button { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 12px; border: 1px solid var(--line); background: transparent; color: var(--ink-soft); cursor: pointer; font: inherit; font-size: 10px; font-weight: 700; white-space: nowrap; transition: border-color 160ms ease, color 160ms ease, background 160ms ease, box-shadow 160ms ease; }
+.rank-reset-button:hover { border-color: var(--accent); background: var(--paper-panel); color: var(--accent-text); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent); }
+.rank-reset-button svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .fact-scroll-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 10px; }
 .fact-scroll { position: relative; min-height: 138px; overflow: hidden; padding: 14px 15px; border: 1px solid var(--line); border-left: 3px solid var(--accent); background: var(--paper-panel); transition: border-color 240ms ease, box-shadow 240ms ease, transform 240ms ease; }
 .fact-scroll.is-locked { background-image: linear-gradient(135deg, transparent, color-mix(in srgb, var(--paper-warm) 45%, transparent)); }
@@ -554,9 +558,12 @@ main { position: relative; z-index: 1; }
 .jutsu-cloud-image { display: block; width: 100%; height: auto; object-fit: contain; filter: drop-shadow(0 3px 4px rgb(13 13 15 / 28%)); }
 .jutsu-target:hover { filter: drop-shadow(0 0 10px rgb(255 107 0 / 60%)); }
 .jutsu-active, .jutsu-active * { cursor: url("../images/kunai-cursor.png") 53 8, crosshair; }
-.jutsu-active .jutsu-target, .jutsu-active .jutsu-exit, .jutsu-active .jutsu-toggle { cursor: pointer; }
+.jutsu-active .jutsu-target, .jutsu-active .jutsu-exit, .jutsu-active .jutsu-reset, .jutsu-active .jutsu-toggle, .jutsu-active .rank-reset-button { cursor: pointer; }
 .jutsu-hud { position: fixed; z-index: 31; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); width: min(250px, calc(100vw - 32px)); padding: 13px 15px; border: 1px solid var(--accent); border-top: 4px solid var(--accent); background: var(--paper-panel); color: var(--ink); box-shadow: 0 8px 28px rgb(13 13 15 / 22%); }
 .jutsu-hud-top, .jutsu-hud-readout { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.jutsu-hud-actions { display: flex; align-items: center; gap: 5px; }
+.jutsu-reset { padding: 4px 7px; border: 1px solid var(--line); background: transparent; color: var(--ink-faint); cursor: pointer; font: inherit; font-size: 9px; font-weight: 700; }
+.jutsu-reset:hover { border-color: var(--accent); color: var(--accent-text); }
 .jutsu-hud-kicker { color: var(--accent-text); font-size: 8px; font-weight: 800; letter-spacing: .16em; }
 .jutsu-exit { padding: 4px 8px; border: 1px solid var(--line); background: transparent; color: var(--ink-soft); cursor: pointer; font-size: 9px; font-weight: 700; }
 .jutsu-hud-readout { margin-block: 9px 7px; font-size: 10px; }
@@ -696,7 +703,9 @@ body.jutsu-modal-open .jutsu-target { animation-play-state: paused; pointer-even
   .rank-readout { width: 100%; }
   .rank-markers { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; font-size: 6px; letter-spacing: 0; }
   .fact-heading { align-items: flex-start; flex-direction: column; gap: 10px; }
-  .jutsu-activate { width: 100%; min-height: 42px; }
+  .rank-actions { width: 100%; }
+  .rank-actions .jutsu-activate { min-width: 0; min-height: 42px; flex: 1; }
+  .rank-reset-button { padding-inline: 9px; }
   .fact-scroll-grid { grid-template-columns: 1fr; }
   .fact-scroll { min-height: auto; }
   .jutsu-toggle { min-height: 36px; gap: 5px; padding-inline: 7px; font-size: 8px; }

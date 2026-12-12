@@ -46,6 +46,7 @@ const progressFills = document.querySelectorAll("[data-rank-fill]");
 const rankStatuses = document.querySelectorAll("[data-rank-status]");
 const factScrolls = document.querySelectorAll("[data-rank-scroll]");
 const jutsuButtons = document.querySelectorAll("[data-jutsu-toggle]");
+const resetButtons = document.querySelectorAll("[data-jutsu-reset]");
 let score = readScore();
 let active = false;
 let spawnTimer = 0;
@@ -158,14 +159,26 @@ function setScore(nextScore, announce = false) {
   }
 }
 
+function requestProgressReset() {
+  if (!window.confirm("Reset your Shinobi Rank and re-seal all secret scrolls?")) return;
+
+  localStorage.removeItem(scoreStorageKey);
+  score = 0;
+  rankUpQueue = [];
+  updateRankUI();
+  if (rankModalOpen) closeRankModal();
+  window.dispatchEvent(new CustomEvent("shinobi-score-change", { detail: { score } }));
+}
+
 function createHud() {
   hud = document.createElement("aside");
   hud.className = "jutsu-hud";
   hud.hidden = true;
   hud.setAttribute("aria-label", "Jutsu Mode score");
-  hud.innerHTML = '<div class="jutsu-hud-top"><span class="jutsu-hud-kicker">SHINOBI TRIAL</span><button class="jutsu-exit" type="button" data-jutsu-exit>Exit</button></div><div class="jutsu-hud-readout"><strong data-hud-rank></strong><span><b data-hud-score>0</b> pts</span></div><div class="jutsu-mini-track" role="progressbar" aria-label="Progress to next rank" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-hud-progress><span data-hud-fill></span></div><p data-hud-next></p>';
+  hud.innerHTML = '<div class="jutsu-hud-top"><span class="jutsu-hud-kicker">SHINOBI TRIAL</span><div class="jutsu-hud-actions"><button class="jutsu-reset" type="button" data-jutsu-reset aria-label="Reset Shinobi rank progress">Reset</button><button class="jutsu-exit" type="button" data-jutsu-exit>Exit</button></div></div><div class="jutsu-hud-readout"><strong data-hud-rank></strong><span><b data-hud-score>0</b> pts</span></div><div class="jutsu-mini-track" role="progressbar" aria-label="Progress to next rank" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-hud-progress><span data-hud-fill></span></div><p data-hud-next></p>';
   document.body.append(hud);
   hud.querySelector("[data-jutsu-exit]").addEventListener("click", () => setJutsuMode(false));
+  hud.querySelector("[data-jutsu-reset]").addEventListener("click", requestProgressReset);
 }
 
 function createGameLayers() {
@@ -328,6 +341,9 @@ if (jutsuButtons.length > 0) {
   createGameLayers();
   updateRankUI();
 
+  resetButtons.forEach((button) => {
+    button.addEventListener("click", requestProgressReset);
+  });
   jutsuButtons.forEach((button) => {
     button.addEventListener("click", () => setJutsuMode(!active));
   });
@@ -335,6 +351,10 @@ if (jutsuButtons.length > 0) {
   window.addEventListener("storage", (event) => {
     if (event.key === scoreStorageKey) {
       score = readScore();
+      if (event.newValue === null) {
+        rankUpQueue = [];
+        if (rankModalOpen) closeRankModal();
+      }
       updateRankUI();
     }
   });

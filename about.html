@@ -55,7 +55,13 @@
         <p class="trial-status" data-rank-status aria-live="polite">Catch shuriken and clouds in Jutsu Mode to earn points and unlock the scrolls below.</p>
       </div>
       <div class="fact-heading"><div><p class="eyebrow">SECRET DOSSIER · FACT SCROLLS</p><h3>Four milestones. Four personal facts.</h3></div>
-        <button class="button button-primary jutsu-activate" type="button" data-jutsu-toggle>Activate Jutsu Mode to Level Up</button>
+        <div class="rank-actions">
+          <button class="button button-primary jutsu-activate" type="button" data-jutsu-toggle>Activate Jutsu Mode to Level Up</button>
+          <button class="rank-reset-button" type="button" data-jutsu-reset aria-label="Reset Shinobi rank progress">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.4 7.1A6.5 6.5 0 1 0 17 10"/><path d="M13.2 4.5h3.5V8"/></svg>
+            <span>Reset Rank</span>
+          </button>
+        </div>
       </div>
       <div class="fact-scroll-grid">
         <article class="fact-scroll is-locked" data-rank-scroll="genin" data-required-score="30">

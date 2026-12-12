@@ -16,7 +16,7 @@ A lightweight personal portfolio for the SITE 1101 course at ADA University. It 
 - Shared Home, About, and Projects navigation with GitHub and pottery Instagram icon links in every footer.
 - A `#F7EED3` / `#EFE0A8` parchment-gold and `#3D0C11` / `#7A1622` crimson editorial theme paired with an obsidian `#0D0D0F` Dark Shinobi theme; the selected theme is remembered in the browser.
 - The About page displays saved rank progress and unlockable personal fact scrolls for Genin, Chunin, Jonin, and Hokage milestones.
-- Jutsu Mode is available on every page. Catch shuriken and clouds to earn points, unlock Academy ranks and fact scrolls, and persist rank progress across pages and browser tabs.
+- Jutsu Mode is available on every page. Catch shuriken and clouds to earn points, unlock Academy ranks and fact scrolls, and persist rank progress across pages and browser tabs. Confirmed Reset Rank controls on About and in the game HUD clear progress and re-seal every fact scroll.
 - Click-to-expand academic credentials include 9th- and 11th-grade honors diplomas, IELTS Academic and SAT results, language proficiencies, and technical skills.
 - Project videos open on YouTube in a new tab.
 - Supplied kunai, cloud, shuriken, and love-symbol image assets add subtle shinobi accents to the editorial design.
