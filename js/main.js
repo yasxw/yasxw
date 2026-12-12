@@ -33,8 +33,8 @@ themeButtons.forEach((button) => {
 const ranks = [
   { name: "Academy Student", score: 0 },
   { name: "Genin", score: 30, fact: "Speedcuber since age 7—and conquered the 12-sided Megaminx puzzle after picking it up at age 10!" },
-  { name: "Chunin", score: 60, fact: "Scored a perfect 800 in SAT Math (1480 total), earned IELTS 8.0, and graduated Grades 9 & 11 with dual red honors diplomas (красный аттестат)." },
-  { name: "Jonin", score: 100, fact: "Multi-disciplinary creator & athlete: practices judo, kickboxing, breakdancing at ADA University, plays piano, and crafts handmade pottery on @yasyadoesclay." },
+  { name: "Chunin", score: 60, fact: "Scored a perfect 800 in SAT Math (1480 total), earned IELTS 8.0, and graduated Grades 9 & 11 with dual red honors diplomas." },
+  { name: "Jonin", score: 100, fact: "Multi-disciplinary creator & athlete: practices judo, kickboxing, and breakdancing, plays piano, and crafts handmade pottery on @yasyadoesclay." },
   { name: "Hokage", score: 150, fact: "Future Goal: Pursuing a Master's degree in France or the Netherlands after completing the Mathematics program at ADA University!" }
 ];
 const scoreStorageKey = "shinobi-jutsu-score";
