@@ -29,3 +29,12 @@ Open `index.html` in a browser, or start a local static server from the project 
 
 ```sh
 python -m http.server 8000
+```
+
+Then visit `http://localhost:8000`.
+
+## Publish with GitHub Pages
+
+In the repository's **Settings → Pages**, choose the `main` branch and `/ (root)` as the publishing source. The relative page, stylesheet, script, and image links work from the project site's `/yasxw/` path (`https://yasxw.github.io/yasxw/`).
+
+Project descriptions and photos are stored in the `projects.html` markup and `images/` folder.
